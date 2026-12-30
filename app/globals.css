@@ -191,3 +191,10 @@
 .course-markdown img {
   @apply h-auto max-w-full rounded-lg;
 }
+
+.course-markdown .mermaid-diagram svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
