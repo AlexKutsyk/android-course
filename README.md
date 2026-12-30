@@ -70,6 +70,12 @@ npm start
 
 `npm start` тоже слушает порт `43127`.
 
+## GitHub Pages
+
+Веб-версия курса публикуется на GitHub Pages: [https://alexkutsyk.github.io/android-course/](https://alexkutsyk.github.io/android-course/). Сборка для этого адреса включается командой `npm run build:pages`: статический экспорт пишется в `out/`, ссылки и файлы получают префикс `/android-course`. Обычные `npm run dev` и `npm run build` по-прежнему работают без этого префикса.
+
+Workflow `.github/workflows/pages.yml` собирает сайт после пуша в `main` и публикует его через GitHub Pages.
+
 ## Android APK
 
 Курс можно собрать в устанавливаемый APK. Приложение кладёт статическую копию сайта внутрь пакета и открывает её без сети и без живого сайта.
