@@ -2,6 +2,7 @@ package bot.grok.androidcourse
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
@@ -61,11 +62,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
-        webView.destroy()
+        if (::webView.isInitialized) {
+            webView.destroy()
+        }
         super.onDestroy()
     }
 
-    private class CourseWebViewClient(
+    private inner class CourseWebViewClient(
         private val assetLoader: WebViewAssetLoader,
     ) : WebViewClient() {
         override fun shouldInterceptRequest(
@@ -81,6 +84,14 @@ class MainActivity : AppCompatActivity() {
         ): Boolean {
             val host = request.url.host
             return host != null && host != ASSET_HOST
+        }
+
+        override fun onRenderProcessGone(
+            view: WebView,
+            detail: RenderProcessGoneDetail,
+        ): Boolean {
+            recreate()
+            return true
         }
     }
 
