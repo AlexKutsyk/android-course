@@ -21,7 +21,10 @@ export function ChapterPager({
       {prev ? (
         <Link
           href={`/chapters/${prev.slug}`}
-          className={cn(buttonVariants({ variant: "outline" }), "h-auto justify-start py-3 whitespace-normal")}
+          className={cn(
+            buttonVariants({ variant: "outline" }),
+            "h-auto min-w-0 max-w-full shrink justify-start py-3 whitespace-normal sm:max-w-[calc(50%-0.375rem)]",
+          )}
         >
           <span className="flex flex-col items-start gap-0.5 text-left">
             <span className="text-xs text-muted-foreground">Предыдущая глава</span>
@@ -36,7 +39,7 @@ export function ChapterPager({
           href={`/chapters/${next.slug}`}
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "h-auto justify-end py-3 whitespace-normal sm:ml-auto",
+            "h-auto min-w-0 max-w-full shrink justify-end py-3 whitespace-normal sm:ml-auto sm:max-w-[calc(50%-0.375rem)]",
           )}
         >
           <span className="flex flex-col items-end gap-0.5 text-right">

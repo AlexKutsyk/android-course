@@ -137,3 +137,25 @@ function stripInlineMarkdown(text: string): string {
     .replace(/[`*_~]/g, "")
     .trim();
 }
+
+const LEADING_H1 = /^#\s+(.+?)\s*$/;
+
+export function stripLeadingTitleHeading(markdown: string, title: string): string {
+  const lines = markdown.replace(/^\uFEFF/, "").split(/\r?\n/);
+  let index = 0;
+  while (index < lines.length && lines[index].trim() === "") index += 1;
+
+  const match = LEADING_H1.exec(lines[index] ?? "");
+  if (!match) return markdown;
+
+  const heading = stripInlineMarkdown(match[1]);
+  if (normalizeHeading(heading) !== normalizeHeading(title)) return markdown;
+
+  index += 1;
+  while (index < lines.length && lines[index].trim() === "") index += 1;
+  return lines.slice(index).join("\n");
+}
+
+function normalizeHeading(text: string): string {
+  return text.replace(/\s+/g, " ").trim();
+}

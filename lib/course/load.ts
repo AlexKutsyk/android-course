@@ -5,7 +5,7 @@ import path from "node:path";
 
 import matter from "gray-matter";
 
-import { extractToc, splitSelfCheck } from "./parse";
+import { extractToc, splitSelfCheck, stripLeadingTitleHeading } from "./parse";
 import {
   PART_IDS,
   PARTS,
@@ -43,16 +43,17 @@ export async function getChapter(slug: string): Promise<Chapter | null> {
   if (!parsed) return null;
 
   const { body, selfCheck } = splitSelfCheck(parsed.markdown);
+  const displayBody = stripLeadingTitleHeading(body, parsed.meta.title);
   const tocSource = selfCheck.length
-    ? `${body}\n\n## Самопроверка\n${selfCheck
+    ? `${displayBody}\n\n## Самопроверка\n${selfCheck
         .map((item) => `### Вопрос ${item.number}`)
         .join("\n")}`
-    : body;
+    : displayBody;
 
   return {
     ...meta,
     title: parsed.meta.title,
-    body,
+    body: displayBody,
     toc: extractToc(tocSource),
     selfCheck,
   };
