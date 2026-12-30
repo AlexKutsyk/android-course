@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AndroidCourse" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@color/course_background</item>
+        <item name="android:statusBarColor">@color/course_background</item>
+        <item name="android:navigationBarColor">@color/course_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="colorPrimary">@color/course_accent</item>
+        <item name="android:textColorPrimary">@color/course_foreground</item>
+    </style>
+</resources>

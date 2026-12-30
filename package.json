@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev -H 127.0.0.1 -p 43127",
     "build": "next build",
+    "build:static": "STATIC_EXPORT=1 next build",
+    "build:apk": "bash scripts/build-apk.sh",
     "start": "next start -H 127.0.0.1 -p 43127",
     "lint": "eslint"
   },

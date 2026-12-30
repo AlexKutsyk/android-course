@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="course_background">#FFFBFAF7</color>
+    <color name="course_foreground">#FF1C1917</color>
+    <color name="course_accent">#FF3F6212</color>
+</resources>
